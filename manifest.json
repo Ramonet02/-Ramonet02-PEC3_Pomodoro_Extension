@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Serpent Pomodoro",
+  "version": "1.0",
+  "description": "Temporizador Pomodoro con serpientes animadas que te motivan a estudiar — Ramon Perez · UOC PEC3",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "background": {
+    "scripts": ["audio.js", "background.js"]
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ]
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=320">
+  <link rel="stylesheet" href="style.css">
+  <!-- p5.js local (las extensiones bloquean CDN por CSP) -->
+  <script src="p5.min.js" defer></script>
+</head>
+<body>
+
+  <!-- ═══ CONTENEDOR PRINCIPAL ═══ -->
+  <div id="app">
+
+    <!-- Canvas p5.js se inyecta aquí (siempre visible) -->
+    <div id="canvas-container"></div>
+
+    <!-- Frase motivacional de la serpiente (siempre visible) -->
+    <div id="phrase-bar">
+      <span id="phrase-text">A estudiar se ha dicho!</span>
+    </div>
+
+    <!-- ── Barra de tabs principal ────────────────────────── -->
+    <div id="main-tab-bar">
+      <button class="main-tab active" data-panel="panel-timer" id="tab-timer">
+        🐍 Timer
+      </button>
+      <button class="main-tab" data-panel="panel-focus" id="tab-focus">
+        🎯 Sesión
+      </button>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════
+         PANEL 1 — TIMER
+         ════════════════════════════════════════════════════ -->
+    <div id="panel-timer" class="tab-panel active">
+
+      <!-- Tracker de sesión -->
+      <div id="session-tracker">Sesión 1 de 3</div>
+
+      <!-- Temporizador grande -->
+      <div id="timer-display">25:00</div>
+
+      <!-- Controles del Pomodoro -->
+      <div id="controls">
+        <button id="btn-start" class="btn btn-primary">Iniciar</button>
+        <button id="btn-pause" class="btn btn-secondary" disabled>Pausa</button>
+        <button id="btn-reset" class="btn btn-danger">Reset</button>
+      </div>
+
+      <!-- Selector de modo -->
+      <div id="mode-selector">
+        <button id="btn-study" class="mode-btn active">Estudio</button>
+        <button id="btn-break" class="mode-btn">Descanso</button>
+      </div>
+
+      <!-- Configuración de tiempos -->
+      <div id="settings">
+        <!-- Panel Estudio: sesiones + duración -->
+        <div id="grp-study" class="settings-panel">
+          <div class="input-group">
+            <label for="input-sessions">Sesiones</label>
+            <div class="spinner-wrap">
+              <button class="spinner-btn spinner-btn-left" data-target="input-sessions" data-step="-1" tabindex="-1">−</button>
+              <input type="number" id="input-sessions" class="spinner-value" min="1" max="10" value="3">
+              <button class="spinner-btn spinner-btn-right" data-target="input-sessions" data-step="1" tabindex="-1">+</button>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="input-duration">Duración (min)</label>
+            <div class="spinner-wrap">
+              <button class="spinner-btn spinner-btn-left" data-target="input-duration" data-step="-1" tabindex="-1">−</button>
+              <input type="number" id="input-duration" class="spinner-value" min="1" max="99" value="25">
+              <button class="spinner-btn spinner-btn-right" data-target="input-duration" data-step="1" tabindex="-1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Descanso: solo duración del descanso -->
+        <div id="grp-break" class="settings-panel" style="display:none;">
+          <div class="input-group">
+            <label for="input-break">Descanso (min)</label>
+            <div class="spinner-wrap">
+              <button class="spinner-btn spinner-btn-left" data-target="input-break" data-step="-1" tabindex="-1">−</button>
+              <input type="number" id="input-break" class="spinner-value" min="1" max="30" value="5">
+              <button class="spinner-btn spinner-btn-right" data-target="input-break" data-step="1" tabindex="-1">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historial -->
+      <div id="history-section">
+        <h3>Historial</h3>
+        <div id="history-list">
+          <p class="empty-msg">Sin sesiones todavia</p>
+        </div>
+        <button id="btn-clear-history" class="btn btn-small">Limpiar historial</button>
+      </div>
+
+    </div><!-- /panel-timer -->
+
+    <!-- ════════════════════════════════════════════════════
+         PANEL 2 — SESIÓN (objetivos + ambiente + tareas)
+         ════════════════════════════════════════════════════ -->
+    <div id="panel-focus" class="tab-panel">
+
+      <!-- Objetivos del día -->
+      <div id="goals-section">
+        <div class="section-header">
+          <span class="section-title">🎯 Objetivos de hoy</span>
+          <span id="goals-streak-badge" class="streak-badge">🔥 0</span>
+        </div>
+        <div class="goals-body">
+          <div class="goals-progress-wrap">
+            <div id="goals-progress-bar"></div>
+          </div>
+          <div class="goals-stats-row">
+            <span id="goals-counter">0 / 6 sesiones</span>
+            <div class="goals-target-wrap">
+              <label for="input-goal-target">Meta</label>
+              <div class="spinner-wrap">
+                <button class="spinner-btn spinner-btn-left" data-target="input-goal-target" data-step="-1" tabindex="-1">−</button>
+                <input type="number" id="input-goal-target" class="spinner-value" min="1" max="20" value="6">
+                <button class="spinner-btn spinner-btn-right" data-target="input-goal-target" data-step="1" tabindex="-1">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sonidos ambientales -->
+      <div id="ambient-section">
+        <div class="section-header">
+          <span class="section-title">🎵 Ambiente</span>
+          <span id="ambient-status"></span>
+        </div>
+        <div id="ambient-buttons">
+          <button class="ambient-btn" id="amb-rain"   data-sound="rain"   title="Lluvia">🌧️<span>Lluvia</span></button>
+          <button class="ambient-btn" id="amb-fire"   data-sound="fire"   title="Chimenea">🔥<span>Chimenea</span></button>
+          <button class="ambient-btn" id="amb-forest" data-sound="forest" title="Bosque">🌿<span>Bosque</span></button>
+          <button class="ambient-btn" id="amb-cafe"   data-sound="cafe"   title="Café">☕<span>Café</span></button>
+        </div>
+        <div class="ambient-volume-wrap">
+          <span class="vol-icon">🔈</span>
+          <input type="range" id="ambient-volume" min="0" max="1" step="0.05" value="0.5">
+          <span class="vol-icon">🔊</span>
+        </div>
+      </div>
+
+      <!-- Lista de tareas -->
+      <div id="tasks-section">
+        <div class="section-header collapsible" id="tasks-header">
+          <span class="section-title">📋 Tareas</span>
+          <button id="tasks-toggle" class="section-toggle" aria-label="Expandir tareas">▼</button>
+        </div>
+        <div id="tasks-body">
+          <!-- Filtro por categoría -->
+          <div id="category-tabs">
+            <button class="cat-tab active" data-cat="all">Todas</button>
+          </div>
+          <!-- Input nueva tarea -->
+          <div id="task-input-wrap">
+            <input type="text" id="task-input" placeholder="Añadir tarea..." maxlength="100">
+            <select id="task-cat-select">
+              <option value="">Sin asignatura</option>
+            </select>
+            <button id="task-add-btn" title="Añadir">+</button>
+          </div>
+          <!-- Lista de tareas -->
+          <div id="task-list">
+            <p class="empty-msg">Sin tareas todavía</p>
+          </div>
+          <!-- Gestionar asignaturas -->
+          <div id="manage-cats">
+            <input type="text" id="new-cat-input" placeholder="Nueva asignatura..." maxlength="30">
+            <button id="add-cat-btn">+ Añadir</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /panel-focus -->
+
+    <!-- Overlay: aviso serpiente (global, fuera de panels) -->
+    <div id="snake-alert" class="hidden" title="Haz clic para cerrar">
+      <div class="snake-alert-inner">
+        <div class="snake-icon">
+          <svg viewBox="0 0 100 52" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="snakeGrad" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0"   stop-color="#c4611f"/>
+                <stop offset="0.5" stop-color="#f2a93b"/>
+                <stop offset="1"   stop-color="#e07a2f"/>
+              </linearGradient>
+              <radialGradient id="headGrad" cx="0.35" cy="0.35" r="0.7">
+                <stop offset="0"   stop-color="#ffd178"/>
+                <stop offset="0.6" stop-color="#f2a93b"/>
+                <stop offset="1"   stop-color="#c4611f"/>
+              </radialGradient>
+            </defs>
+            <path class="snake-shadow"
+                  d="M4,28 Q20,8 36,28 T68,28 Q78,28 86,28"
+                  fill="none" stroke="rgba(0,0,0,0.35)"
+                  stroke-width="10" stroke-linecap="round"/>
+            <path class="snake-body"
+                  d="M4,26 Q20,6 36,26 T68,26 Q78,26 86,26"
+                  fill="none" stroke="url(#snakeGrad)"
+                  stroke-width="9" stroke-linecap="round"/>
+            <path class="snake-scales"
+                  d="M4,26 Q20,6 36,26 T68,26 Q78,26 86,26"
+                  fill="none" stroke="rgba(27,74,58,0.4)"
+                  stroke-width="1.5" stroke-linecap="round"
+                  stroke-dasharray="3 4"/>
+            <g class="snake-head" transform="translate(86 26)">
+              <ellipse cx="0" cy="0" rx="9" ry="7" fill="url(#headGrad)"/>
+              <circle cx="-3" cy="-3" r="2.2" fill="#e8ffd9"/>
+              <circle cx="-3" cy="-3" r="1.2" fill="#0a0a0a"/>
+              <circle cx="-2.5" cy="-3.5" r="0.5" fill="#ffffff"/>
+              <g class="snake-tongue">
+                <path d="M8,0 L16,0" stroke="#d72a48"
+                      stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M16,0 L20,-3" stroke="#d72a48"
+                      stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M16,0 L20,3"  stroke="#d72a48"
+                      stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="snake-alert-text">
+          <strong>¡Ya queda poco!</strong>
+          <span>Solo 5 minutos para terminar. ¡Ssssigue!</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="sketch.js" defer></script>
+
+</body>
+</html>

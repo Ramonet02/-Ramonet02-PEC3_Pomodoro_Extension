@@ -1,0 +1,25 @@
+<<Extensión web>>
+p5js + UI DOM + Extensiones web + localStorage
+Os proponemos crear una aplicación web que haga uso del tiempo. Transformaremos la actividad anterior <<Reloj Creativo>> (inspirado en el ejercicio de John Maeda) en una extensión de navegador con alguna funcionalidad. Por ejemplo, un cronómetro para medir el tiempo de descanso donde se visualiza el paso de los segundos de forma abstracta. Dado que estamos trabajando con el navegador en el momento de uso de la extensión, aprovecharemos para explorar qué más nos permite hacer el navegador y las extensiones.
+
+Objetivo del reto
+El objetivo principal es crear una extensión para Firefox que haga uso del tiempo. Será necesario reutilizar, en la medida de lo posible, la animación abstracta del tiempo creada en el reto anterior y adaptarla al nuevo canvas más reducido (por ejemplo 300 x 150 píxeles) que generalmente ofrecen las extensiones.
+
+Habrá que garantizar que los datos/interacciones se mantienen. Hay que pensar que las extensiones no suelen estar activas continuamente y que cuando volvemos a activarlas podemos perder el estado anterior; es necesario recuperar ese estado o la información que corresponda para que sea coherente e interesante.
+
+Requisitos técnicos y funcionales
+Crea una extensión compatible al menos con Firefox utilizando Manifest V3. Toda extensión web parte de un manifiesto definiendo funcionalidades. Nuestra extensión funcionará con una acción de popup page. Revisa en los Recursos de aprendizaje R3 los tutoriales disponibles para crear vuestra primera extensión web.
+
+Adapta la animación del reto anterior al nuevo reto y formato. Por ejemplo una extensión para visualizar el paso del tiempo en un nuevo formato adaptado de 300 x 150 píxeles.
+
+Añade elementos de la UI (interfaz de usuario) con funcionalidades útiles para la extensión. Utilizaremos elementos propios del DOM (botones, texto, sliders, …) y aseguramos una correcta estética y funcionamiento de éstas. Aplica estilos CSS a estos elementos del DOM haciendo uso de un archivo externo (style.css).
+
+Haz uso de las funciones guardar y recuperar información de p5.js (storeItem() y getItem()) equivalentes a window.localStorage.setItem / getItem, garantizando así la continuidad de los datos y de las animaciones cada vez que la reactivamos. Incluye el permiso correspondiente "permissions": ["storage"] en el manifest.
+
+Vuelta de tuerca: Explora y documenta brevemente una mejora extra para tu extensión. No es necesario implementarla, sólo explicar cómo la resolverías: definirla y nombrar/listar la documentación online necesaria para resolverla. Puede ser una función que programarías en el propio código o una que haga uso de funciones externas o propias del navegador.
+
+Documenta en un PDF y con bocetos la o las funcionalidades de tu extensión. Incluye el concepto del proyecto, indicando qué tipo de aplicación es, los principales casos de uso. Muestra con gráficos y bocetos la interfaz de usuario, destacando cómo los elementos (botones, sliders, textos, indicadores) permiten interactuar con las funcionalidades de forma directa. Explica brevemente las principales funciones y cómo se ha utilizado storeItem() y getItem() para mantener el estado de los datos. No olvides añadir una breve justificación del proceso de aprendizaje durante todo el reto.
+
+Publica en FOLIO tu documentación del proceso.
+
+Extra: Publica el código de tu extensión en un repositorio público (GitHub/GitLab). Recuerda incluir licencia y un readme.md adecuado. Usa la cuenta que quieras; si quieres, puedes abrir una cuenta de GitHub/GitLab con tu usuario de la UOC. Tener el proyecto publicado en GitHub/GitLab, ser claros documentando, transparentes en la licencia y en tu código, y documentar adecuadamente, ayuda bastante a la hora de publicar un add-onLinks to an external site. o para contribuir en una comunidad abierta como la de p5.jsLinks to an external site..

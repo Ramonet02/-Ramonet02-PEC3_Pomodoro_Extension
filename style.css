@@ -1,0 +1,1123 @@
+/* ═══════════════════════════════════════════════════════════
+   SERPENT POMODORO — Estilos de la extension
+   Ramon Perez · UOC PEC 3
+   ═══════════════════════════════════════════════════════════ */
+
+/* Reset y base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0e534a;
+  color: #b7c7a3;
+  overflow-x: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 10px 12px;
+}
+
+/* ── Canvas ──────────────────────────────────────────────── */
+#canvas-container {
+  width: 300px;
+  height: 120px;
+  margin-bottom: 4px;
+}
+
+#canvas-container canvas {
+  display: block;
+  border-radius: 8px;
+}
+
+/* ── Frase motivacional ──────────────────────────────────── */
+#phrase-bar {
+  width: 100%;
+  text-align: center;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-style: italic;
+  color: #e0a73b;
+  min-height: 24px;
+}
+
+/* ── Barra de tabs principal ─────────────────────────────── */
+#main-tab-bar {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+  padding: 6px 0 4px;
+  border-bottom: 1px solid rgba(183, 199, 163, 0.12);
+  margin-bottom: 2px;
+}
+
+.main-tab {
+  flex: 1;
+  padding: 6px 0;
+  background: transparent;
+  border: 1px solid #1b6a59;
+  border-radius: 20px;
+  color: #6b9b8a;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+}
+
+.main-tab:hover {
+  border-color: #f2a93b;
+  color: #b7c7a3;
+  background: rgba(242, 169, 59, 0.06);
+}
+
+.main-tab.active {
+  background: linear-gradient(135deg, #1b6a59, #24876f);
+  border-color: #f2a93b;
+  color: #f2a93b;
+  box-shadow: 0 0 10px rgba(242, 169, 59, 0.2);
+}
+
+/* ── Panels de tab ───────────────────────────────────────── */
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+#session-tracker {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f2a93b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(242, 169, 59, 0.15);
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 2px;
+}
+
+/* ── Temporizador ────────────────────────────────────────── */
+#timer-display {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #f2a93b;
+  text-align: center;
+  margin: 18px 0 10px 0;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 12px rgba(242, 169, 59, 0.3);
+}
+
+/* ── Botones ─────────────────────────────────────────────── */
+#controls {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #f2a93b;
+  color: #0e534a;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #e0972f;
+}
+
+.btn-secondary {
+  background: #1b6a59;
+  color: #b7c7a3;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #24876f;
+}
+
+.btn-danger {
+  background: #6b2a2a;
+  color: #e8a0a0;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #832e2e;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 11px;
+  background: #1b6a59;
+  color: #b7c7a3;
+  margin-top: 6px;
+}
+
+.btn-small:hover {
+  background: #24876f;
+}
+
+/* ── Selector de modo ────────────────────────────────────── */
+#mode-selector {
+  display: flex;
+  gap: 4px;
+  background: #0a3f38;
+  border-radius: 8px;
+  padding: 3px;
+  margin: 6px 0;
+}
+
+.mode-btn {
+  padding: 6px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: #6b9b8a;
+  transition: all 0.2s;
+}
+
+.mode-btn.active {
+  background: #1b6a59;
+  color: #f2a93b;
+}
+
+.mode-btn:hover:not(.active) {
+  color: #b7c7a3;
+}
+
+/* ── Campos de configuración ─────────────────────────────── */
+#settings {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 16px;
+  background: rgba(10, 63, 56, 0.4);
+  border-radius: 8px;
+}
+
+.settings-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Panel de descanso: solo un campo, centrado a mitad de ancho */
+#grp-break {
+  justify-content: center;
+}
+
+#grp-break .input-group {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+#settings .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+#settings label {
+  font-size: 11px;
+  color: #6b9b8a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#settings input[type="number"] {
+  width: 100%;
+  background: #0a3f38;
+  border: 1px solid #1b6a59;
+  color: #f2a93b;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* Ocultar flechas nativas del navegador en TODOS los inputs number */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ── Spinner personalizado con botones +/- ───────────────── */
+.spinner-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #0a3f38;
+  border: 1px solid #1b6a59;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.spinner-wrap:focus-within {
+  border-color: #f2a93b;
+  box-shadow: 0 0 0 2px rgba(242, 169, 59, 0.18);
+}
+
+.spinner-btn {
+  width: 28px;
+  height: 34px;
+  background: transparent;
+  border: none;
+  color: #6b9b8a;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.spinner-btn:hover {
+  background: rgba(242, 169, 59, 0.12);
+  color: #f2a93b;
+}
+
+.spinner-btn:active {
+  background: rgba(242, 169, 59, 0.22);
+  color: #e0972f;
+}
+
+.spinner-value {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #f2a93b;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  padding: 0 2px;
+  min-width: 24px;
+}
+
+/* Separadores verticales entre botón y valor */
+.spinner-btn-left {
+  border-right: 1px solid #1b6a59;
+}
+
+.spinner-btn-right {
+  border-left: 1px solid #1b6a59;
+}
+
+/* ════════════════════════════════════════════════════════════
+   CABECERAS DE SECCIÓN COMPARTIDAS
+   ════════════════════════════════════════════════════════════ */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 6px;
+  border-top: 1px solid rgba(183, 199, 163, 0.1);
+  margin-top: 6px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b9b8a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-toggle {
+  background: transparent;
+  border: none;
+  color: #6b9b8a;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.section-toggle:hover {
+  background: rgba(107, 155, 138, 0.15);
+  color: #b7c7a3;
+}
+
+/* ════════════════════════════════════════════════════════════
+   🎯  OBJETIVOS DEL DÍA
+   ════════════════════════════════════════════════════════════ */
+#goals-section {
+  width: 100%;
+  padding: 0 4px;
+}
+
+.streak-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f2a93b;
+  background: rgba(242, 169, 59, 0.12);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.goals-body {
+  padding: 6px 0 4px;
+}
+
+.goals-progress-wrap {
+  width: 100%;
+  height: 8px;
+  background: #0a3f38;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+@keyframes goalsPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.75; }
+}
+
+#goals-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e07a2f, #f2a93b, #ffd178);
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#goals-progress-bar.goal-reached {
+  background: linear-gradient(90deg, #7bc47f, #a8d8aa);
+  animation: goalsPulse 1.5s ease-in-out infinite;
+}
+
+.goals-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#goals-counter {
+  font-size: 12px;
+  color: #b7c7a3;
+  font-weight: 600;
+}
+
+.goals-target-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.goals-target-wrap label {
+  font-size: 10px;
+  color: #6b9b8a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.goals-target-wrap .spinner-wrap {
+  /* Spinner más pequeño para el área de goals */
+}
+
+.goals-target-wrap .spinner-btn {
+  width: 22px;
+  height: 28px;
+  font-size: 15px;
+}
+
+.goals-target-wrap .spinner-value {
+  font-size: 12px;
+  width: 28px;
+  min-width: 28px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   🎵  SONIDOS AMBIENTALES
+   ════════════════════════════════════════════════════════════ */
+#ambient-section {
+  width: 100%;
+  padding: 0 4px;
+}
+
+#ambient-status {
+  font-size: 10px;
+  color: #f2a93b;
+  font-style: italic;
+}
+
+#ambient-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+
+.ambient-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 4px;
+  background: #0a3f38;
+  border: 1px solid #1b6a59;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.ambient-btn span {
+  font-size: 9px;
+  color: #6b9b8a;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+
+.ambient-btn:hover {
+  border-color: #f2a93b;
+  background: rgba(242, 169, 59, 0.08);
+}
+
+.ambient-btn:hover span {
+  color: #b7c7a3;
+}
+
+@keyframes ambientGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(242, 169, 59, 0.4); }
+  50%       { box-shadow: 0 0 16px rgba(242, 169, 59, 0.7); }
+}
+
+.ambient-btn.active {
+  border-color: #f2a93b;
+  background: rgba(242, 169, 59, 0.12);
+  animation: ambientGlow 2s ease-in-out infinite;
+}
+
+.ambient-btn.active span {
+  color: #f2a93b;
+}
+
+/* Slider de volumen */
+.ambient-volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0 6px;
+}
+
+.vol-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+#ambient-volume {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #1b6a59;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+#ambient-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f2a93b;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+#ambient-volume::-webkit-slider-thumb:hover {
+  background: #ffd178;
+  transform: scale(1.2);
+}
+
+#ambient-volume::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #f2a93b;
+  cursor: pointer;
+}
+
+/* ════════════════════════════════════════════════════════════
+   📋  LISTA DE TAREAS
+   ════════════════════════════════════════════════════════════ */
+#tasks-section {
+  width: 100%;
+  padding: 0 4px;
+}
+
+#tasks-body {
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+  max-height: 600px;
+  opacity: 1;
+}
+
+#tasks-body.collapsed {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tabs de categorías */
+#category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0 8px;
+}
+
+.cat-tab {
+  padding: 3px 10px;
+  border: 1px solid #1b6a59;
+  border-radius: 10px;
+  background: transparent;
+  color: #6b9b8a;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.cat-tab:hover {
+  border-color: #f2a93b;
+  color: #b7c7a3;
+}
+
+.cat-tab.active {
+  background: #1b6a59;
+  border-color: #1b6a59;
+  color: #f2a93b;
+}
+
+/* Input nueva tarea */
+#task-input-wrap {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+#task-input {
+  flex: 1;
+  background: #0a3f38;
+  border: 1px solid #1b6a59;
+  border-radius: 6px;
+  color: #b7c7a3;
+  font-size: 12px;
+  padding: 5px 8px;
+  outline: none;
+  min-width: 0;
+  transition: border-color 0.2s;
+}
+
+#task-input::placeholder {
+  color: #4a7a6a;
+}
+
+#task-input:focus {
+  border-color: #f2a93b;
+}
+
+#task-cat-select {
+  background: #0a3f38;
+  border: 1px solid #1b6a59;
+  border-radius: 6px;
+  color: #6b9b8a;
+  font-size: 10px;
+  padding: 4px 4px;
+  outline: none;
+  cursor: pointer;
+  max-width: 80px;
+}
+
+#task-cat-select:focus {
+  border-color: #f2a93b;
+}
+
+#task-add-btn {
+  width: 30px;
+  height: 30px;
+  background: #f2a93b;
+  border: none;
+  border-radius: 6px;
+  color: #0e534a;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+#task-add-btn:hover {
+  background: #ffd178;
+}
+
+/* Items de tarea */
+#task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 2px;
+  margin-bottom: 6px;
+}
+
+#task-list::-webkit-scrollbar { width: 3px; }
+#task-list::-webkit-scrollbar-track { background: #0a3f38; border-radius: 2px; }
+#task-list::-webkit-scrollbar-thumb { background: #1b6a59; border-radius: 2px; }
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  background: #0a3f38;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.task-item:hover {
+  border-color: rgba(107, 155, 138, 0.3);
+}
+
+.task-checkbox {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  accent-color: #f2a93b;
+  cursor: pointer;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 11px;
+  color: #b7c7a3;
+  word-break: break-word;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.task-text.done {
+  text-decoration: line-through;
+  color: #4a7a6a;
+}
+
+.task-cat-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.task-delete {
+  background: transparent;
+  border: none;
+  color: #4a7a6a;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.task-delete:hover {
+  color: #c47b7b;
+}
+
+/* Gestión de asignaturas */
+#manage-cats {
+  display: flex;
+  gap: 4px;
+  padding: 4px 0 8px;
+  border-top: 1px solid rgba(107, 155, 138, 0.1);
+  margin-top: 4px;
+}
+
+#new-cat-input {
+  flex: 1;
+  background: #0a3f38;
+  border: 1px solid #1b6a59;
+  border-radius: 6px;
+  color: #b7c7a3;
+  font-size: 11px;
+  padding: 4px 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#new-cat-input::placeholder {
+  color: #4a7a6a;
+}
+
+#new-cat-input:focus {
+  border-color: #f2a93b;
+}
+
+#add-cat-btn {
+  padding: 4px 8px;
+  background: #1b6a59;
+  border: none;
+  border-radius: 6px;
+  color: #b7c7a3;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+#add-cat-btn:hover {
+  background: #24876f;
+}
+
+/* ── Historial ───────────────────────────────────────────── */
+#history-section {
+  width: 100%;
+  padding: 8px 12px;
+  margin-top: 4px;
+}
+
+#history-section h3 {
+  font-size: 12px;
+  color: #6b9b8a;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#history-list {
+  max-height: 120px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: #0a3f38;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.history-item .date {
+  color: #6b9b8a;
+}
+
+.history-item .duration {
+  color: #f2a93b;
+  font-weight: 600;
+}
+
+.history-item .status-complete {
+  color: #7bc47f;
+}
+
+.history-item .status-incomplete {
+  color: #c47b7b;
+}
+
+.empty-msg {
+  font-size: 11px;
+  color: #4a7a6a;
+  text-align: center;
+  padding: 8px;
+}
+
+/* Scrollbar personalizada */
+#history-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+#history-list::-webkit-scrollbar-track {
+  background: #0a3f38;
+  border-radius: 2px;
+}
+
+#history-list::-webkit-scrollbar-thumb {
+  background: #1b6a59;
+  border-radius: 2px;
+}
+
+/* ── Overlay aviso 5 minutos ─────────────────────────────── */
+@keyframes slideUp {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+@keyframes alertPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 -4px 24px rgba(242, 169, 59, 0.25),
+      0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 -4px 40px rgba(242, 169, 59, 0.55),
+      0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* La serpiente sale reptando desde la izquierda con rebote */
+@keyframes snakeEmerge {
+  0% {
+    transform: translateX(-90px) rotate(-30deg) scale(0.3);
+    opacity: 0;
+  }
+
+  35% {
+    transform: translateX(12px) rotate(22deg) scale(1.15);
+    opacity: 1;
+  }
+
+  55% {
+    transform: translateX(-6px) rotate(-14deg) scale(0.95);
+  }
+
+  75% {
+    transform: translateX(3px) rotate(7deg) scale(1.04);
+  }
+
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Balanceo suave post-emergencia (la serpiente sigue viva) */
+@keyframes snakeIdle {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(3deg);
+  }
+}
+
+/* La lengua bífida sale y entra cada 1.4s */
+@keyframes tongueFlick {
+
+  0%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+
+  20%,
+  40% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#snake-alert {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+#snake-alert.hidden {
+  display: none;
+}
+
+#snake-alert.visible {
+  display: block;
+  animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+#snake-alert:not(.hidden):not(.visible) {
+  animation: slideDown 0.55s ease forwards;
+}
+
+.snake-alert-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #1b4a3a, #0a3f38);
+  border: 1px solid #f2a93b;
+  border-radius: 14px;
+  padding: 12px 16px;
+  animation: alertPulse 2.2s ease-in-out infinite;
+}
+
+/* Wrapper que reproduce la animación de emergencia una vez */
+.snake-icon {
+  width: 74px;
+  height: 42px;
+  flex-shrink: 0;
+  animation: snakeEmerge 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* El SVG interior hace el balanceo continuo */
+.snake-icon svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: snakeIdle 2s ease-in-out 0.95s infinite;
+  filter: drop-shadow(0 2px 5px rgba(242, 169, 59, 0.45));
+}
+
+.snake-tongue {
+  animation: tongueFlick 1.4s ease-in-out 1.1s infinite;
+}
+
+.snake-alert-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.snake-alert-text strong {
+  font-size: 13px;
+  color: #f2a93b;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.snake-alert-text span {
+  font-size: 11px;
+  color: #b7c7a3;
+}
+
+/* ── Variantes por tipo de alerta ────────────────────────── */
+
+/* Fin de sesión de estudio → descanso (verde suave) */
+#snake-alert.alert-success .snake-alert-inner {
+  border-color: #7bc47f;
+}
+
+#snake-alert.alert-success .snake-alert-text strong {
+  color: #a8d8aa;
+}
+
+/* Vuelta al estudio tras descanso (naranja intenso) */
+#snake-alert.alert-action .snake-alert-inner {
+  border-color: #e07a2f;
+}
+
+#snake-alert.alert-action .snake-alert-text strong {
+  color: #ffb560;
+}
+
+/* Fin del ciclo completo: celebración con halo pulsante grande */
+@keyframes alertCelebrate {
+
+  0%,
+  100% {
+    box-shadow: 0 -4px 32px rgba(242, 169, 59, 0.45),
+      0 4px 18px rgba(0, 0, 0, 0.5);
+    transform: scale(1);
+  }
+
+  50% {
+    box-shadow: 0 -6px 54px rgba(242, 169, 59, 0.8),
+      0 6px 26px rgba(0, 0, 0, 0.55);
+    transform: scale(1.025);
+  }
+}
+
+#snake-alert.alert-celebration .snake-alert-inner {
+  border-color: #f2a93b;
+  border-width: 2px;
+  animation: alertCelebrate 1.4s ease-in-out infinite;
+}
+
+#snake-alert.alert-celebration .snake-alert-text strong {
+  font-size: 14px;
+  color: #ffd178;
+}
